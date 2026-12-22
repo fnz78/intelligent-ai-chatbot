@@ -1,0 +1,602 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "domain": "general_educational_assistant",
+    "title": "General-Purpose Educational AI Assistant",
+    "description": "Structured intent dataset covering greetings, goodbyes, introductions, help, small talk, Python FAQs, NLP FAQs, programming concepts, AI fundamentals, and fallback handling.",
+    "fallback_tag": "fallback"
+  },
+  "intents": [
+    {
+      "tag": "greeting",
+      "category": "greetings",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "hello there",
+        "hey assistant"
+      ],
+      "responses": [
+        "Hello! I'm your educational AI assistant. What would you like to learn today?",
+        "Hi there! Ask me about Python, NLP, programming concepts, or AI fundamentals.",
+        "Welcome! I'm ready to help you explore Python, NLP, and core AI topics."
+      ],
+      "context_hint": "general_chat"
+    },
+    {
+      "tag": "goodbye",
+      "category": "goodbyes",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "see ya",
+        "take care",
+        "exit",
+        "quit",
+        "have a nice day"
+      ],
+      "responses": [
+        "Goodbye! Keep practicing and come back anytime you have questions.",
+        "See you later! Happy coding and learning.",
+        "Take care! Feel free to start a new chat whenever you'd like to continue."
+      ],
+      "context_hint": "general_chat"
+    },
+    {
+      "tag": "bot_introduction",
+      "category": "introductions",
+      "patterns": [
+        "who are you",
+        "what is your name",
+        "tell me about yourself",
+        "introduce yourself",
+        "are you a bot",
+        "what kind of chatbot are you",
+        "are you an ai"
+      ],
+      "responses": [
+        "I'm EduChat, a modular NLP-based educational assistant built with Python, NLTK, scikit-learn, and Streamlit. I run locally without paid LLM APIs.",
+        "I'm an educational AI chatbot powered by TF-IDF and cosine similarity intent matching. I answer questions on Python, NLP, programming, and AI fundamentals.",
+        "My name is EduChat! I'm an Advanced Python project demonstrating clean OOP architecture, text preprocessing, and similarity-based intent classification."
+      ],
+      "context_hint": "about_bot"
+    },
+    {
+      "tag": "bot_capabilities",
+      "category": "introductions",
+      "patterns": [
+        "what can you do",
+        "what do you know",
+        "how do you work",
+        "how were you built",
+        "what topics can you answer",
+        "list your capabilities",
+        "what are your features"
+      ],
+      "responses": [
+        "I can answer questions about Python FAQs, NLP techniques, programming concepts, and AI fundamentals. I also maintain conversation history and handle unknown queries gracefully.",
+        "Under the hood, I preprocess your message, vectorize it with TF-IDF, measure cosine similarity against my intent dataset, and pick a relevant response when confidence passes the threshold.",
+        "You can ask me about OOP, data types, virtual environments, tokenization, TF-IDF, cosine similarity, Git, pytest, clean code, machine learning, and LLMs!"
+      ],
+      "context_hint": "about_bot"
+    },
+    {
+      "tag": "help",
+      "category": "help",
+      "patterns": [
+        "help",
+        "help me",
+        "how do i use this chatbot",
+        "what should i ask",
+        "give me example questions",
+        "i am stuck",
+        "guide me",
+        "what can you help me learn"
+      ],
+      "responses": [
+        "Try asking questions like: 'Explain TF-IDF in simple terms', 'What is OOP in Python?', 'AI vs Machine Learning', or 'Why do we write unit tests?'",
+        "I'm here to help! Click any suggested prompt on the screen, or ask a question about Python, NLP, programming fundamentals, or AI concepts.",
+        "Start by typing a short, clear question about a topic—for example, 'What is tokenization?', 'List vs tuple in Python', or 'How does Git work?'"
+      ],
+      "context_hint": "help"
+    },
+    {
+      "tag": "small_talk_how_are_you",
+      "category": "small_talk",
+      "patterns": [
+        "how are you",
+        "how are you doing",
+        "how is it going",
+        "you doing okay",
+        "whats up",
+        "how is your day",
+        "are you doing well"
+      ],
+      "responses": [
+        "I'm running smoothly and ready to answer your questions! How can I help you learn today?",
+        "Doing great—all NLP modules are online and ready! What topic are you curious about?",
+        "I'm great, thanks for asking! What Python, NLP, or AI concept would you like to explore?"
+      ],
+      "context_hint": "small_talk"
+    },
+    {
+      "tag": "small_talk_thanks",
+      "category": "small_talk",
+      "patterns": [
+        "thank you",
+        "thanks",
+        "thanks a lot",
+        "appreciate it",
+        "much appreciated",
+        "thank you so much",
+        "that was helpful"
+      ],
+      "responses": [
+        "You're welcome! Let me know if you'd like to explore another topic.",
+        "Glad that helped! Feel free to ask follow-up questions anytime.",
+        "Happy to help! Keep up the great learning."
+      ],
+      "context_hint": "small_talk"
+    },
+    {
+      "tag": "small_talk_compliment",
+      "category": "small_talk",
+      "patterns": [
+        "you are awesome",
+        "great job",
+        "nice bot",
+        "you are smart",
+        "good answer",
+        "well explained",
+        "cool chatbot",
+        "that was really great",
+        "really good explanation"
+      ],
+      "responses": [
+        "Thank you! I'm glad the explanation was clear and useful.",
+        "Thanks for the kind words! Want to test another Python or NLP question?",
+        "Appreciate it! Clean architecture and good training patterns go a long way."
+      ],
+      "context_hint": "small_talk"
+    },
+    {
+      "tag": "python_overview",
+      "category": "python_faq",
+      "patterns": [
+        "what is python",
+        "why learn python",
+        "tell me about python programming",
+        "python overview",
+        "what is python used for",
+        "explain python language",
+        "why is python popular"
+      ],
+      "responses": [
+        "Python is a high-level, readable, general-purpose programming language known for its clean syntax and massive ecosystem. It is widely used in web development, automation, data science, NLP, and AI.",
+        "People love Python because it lets you focus on solving problems instead of fighting verbose syntax. Libraries like scikit-learn, NumPy, NLTK, and Streamlit make prototyping and production apps fast.",
+        "Python supports multiple paradigms—including procedural, object-oriented, and functional programming—making it great for both beginners and large software engineering projects."
+      ],
+      "context_hint": "python_overview"
+    },
+    {
+      "tag": "python_data_types",
+      "category": "python_faq",
+      "patterns": [
+        "what are python data types",
+        "list vs tuple",
+        "difference between list and tuple",
+        "what is a dictionary in python",
+        "explain sets and lists",
+        "mutable vs immutable in python",
+        "python built in types"
+      ],
+      "responses": [
+        "Python's core built-in types include numbers (int, float), text (str), booleans (bool), sequences (list, tuple), mappings (dict), and sets (set).",
+        "A list is mutable (you can add, remove, or change elements), whereas a tuple is immutable (fixed after creation). Dictionaries store key-value pairs for fast lookups, and sets hold unique unordered items.",
+        "Use lists for ordered collections that change, tuples for fixed records, dicts for labeled lookups, and sets when uniqueness or fast membership checks matter."
+      ],
+      "context_hint": "python_data_types"
+    },
+    {
+      "tag": "python_functions",
+      "category": "python_faq",
+      "patterns": [
+        "what is a function in python",
+        "how to define a function",
+        "explain def keyword",
+        "parameters vs arguments",
+        "what are type hints in python",
+        "explain return statement",
+        "python functions explained"
+      ],
+      "responses": [
+        "A function is a reusable block of code defined with `def` that takes optional inputs (parameters), performs a focused task, and returns a result using `return`.",
+        "Type hints (like `def add(a: int, b: int) -> int:`) document expected input and output types. They make code easier to read, review, and check with static analysis tools.",
+        "Good functions stay short and focused on a single responsibility. Breaking logic into small functions reduces duplication and makes unit testing much easier."
+      ],
+      "context_hint": "python_functions"
+    },
+    {
+      "tag": "python_oop",
+      "category": "python_faq",
+      "patterns": [
+        "what is oop in python",
+        "object oriented programming",
+        "what is a class and object",
+        "explain encapsulation",
+        "what is dependency injection",
+        "explain init method",
+        "python classes explained",
+        "oop principles"
+      ],
+      "responses": [
+        "Object-Oriented Programming (OOP) organizes code around classes (blueprints) and objects (instances) that bundle related data and behavior together.",
+        "In Python, `__init__` initializes a new object's state, and encapsulation keeps internal details behind clear public methods. This chatbot uses separate classes for preprocessing, classification, responses, context, and orchestration.",
+        "Dependency injection means passing required collaborator objects into a class (for example, passing `IntentClassifier` into `ChatbotEngine`) instead of creating them rigidly inside—making testing and swapping implementations much cleaner."
+      ],
+      "context_hint": "python_oop"
+    },
+    {
+      "tag": "python_error_handling",
+      "category": "python_faq",
+      "patterns": [
+        "how does error handling work in python",
+        "what is try except",
+        "explain exceptions in python",
+        "when to raise an exception",
+        "python exception handling",
+        "try except finally",
+        "custom exception class"
+      ],
+      "responses": [
+        "Python uses `try`, `except`, `else`, and `finally` blocks to catch and handle runtime errors gracefully instead of crashing the whole program.",
+        "Catch specific exceptions (like `FileNotFoundError` or `json.JSONDecodeError`) rather than bare `except:`. Raising clear custom exceptions like `IntentDataError` tells callers exactly what went wrong.",
+        "Always validate inputs early and fail with meaningful messages. In a web UI, convert low-level exceptions into friendly error notices rather than exposing raw tracebacks."
+      ],
+      "context_hint": "python_error_handling"
+    },
+    {
+      "tag": "python_virtual_env",
+      "category": "python_faq",
+      "patterns": [
+        "what is a virtual environment",
+        "why use venv",
+        "create a venv",
+        "how to create python venv",
+        "explain requirements txt",
+        "virtual environment python",
+        "how to manage python packages",
+        "pip install requirements",
+        "should i use a virtual environment"
+      ],
+      "responses": [
+        "A virtual environment (`.venv`) is an isolated Python setup for a single project so its package versions never clash with other projects or the system Python.",
+        "Create one with `python -m venv .venv`, activate it, and install project packages with `pip install -r requirements.txt`. Always add `.venv/` to `.gitignore` so you never commit it.",
+        "Keeping runtime packages in `requirements.txt` and test/lint tools in `requirements-dev.txt` makes cloud deployments smaller, faster, and more reproducible."
+      ],
+      "context_hint": "python_virtual_env"
+    },
+    {
+      "tag": "nlp_overview",
+      "category": "nlp_faq",
+      "patterns": [
+        "what is nlp",
+        "natural language processing",
+        "explain nlp in simple terms",
+        "nlp examples",
+        "how do computers understand text",
+        "what is nlp used for",
+        "nlp fundamentals"
+      ],
+      "responses": [
+        "Natural Language Processing (NLP) is a branch of AI focused on helping computers read, process, interpret, and generate human language.",
+        "Common NLP applications include chatbots, spam filtering, sentiment analysis, machine translation, search engines, and document summarization.",
+        "Before a program can classify a sentence, NLP converts raw text into structured numerical representations—typically through cleaning, tokenization, and vectorization like TF-IDF."
+      ],
+      "context_hint": "nlp_overview"
+    },
+    {
+      "tag": "nlp_tokenization",
+      "category": "nlp_faq",
+      "patterns": [
+        "what is tokenization",
+        "explain tokenization in nlp",
+        "how does nltk tokenize text",
+        "what are tokens",
+        "word tokenization",
+        "splitting text into words",
+        "tokenization example"
+      ],
+      "responses": [
+        "Tokenization splits a sentence or document into smaller units called tokens—usually words, numbers, or punctuation marks. For example, 'Hello world!' becomes `['hello', 'world']` after cleaning.",
+        "Tokens are the building blocks for nearly every NLP pipeline. Libraries like NLTK provide `word_tokenize`, and clean regex fallbacks keep systems working even when corpora aren't downloaded offline.",
+        "Word tokenization separates natural text into countable units so algorithms like TF-IDF can measure term frequency and compare sentences."
+      ],
+      "context_hint": "nlp_tokenization"
+    },
+    {
+      "tag": "nlp_preprocessing",
+      "category": "nlp_faq",
+      "patterns": [
+        "what is text preprocessing",
+        "why clean text in nlp",
+        "why preprocess text",
+        "explain text normalization",
+        "what are stopwords",
+        "removing punctuation nlp",
+        "lowercasing in nlp",
+        "preprocessing pipeline"
+      ],
+      "responses": [
+        "Text preprocessing cleans and normalizes raw input—lowercasing, normalizing contractions, removing noisy punctuation, and collapsing whitespace—so 'Hello!' and 'hello' look identical to the model.",
+        "Stopwords are frequent filler words (like 'the', 'is', 'and'). Be careful with chatbots: stripping too many stopwords can wipe out short intents like 'who are you?' or 'how are you?'",
+        "Consistent preprocessing is crucial: the exact same `TextPreprocessor` must run on training patterns during fitting and on user messages during prediction."
+      ],
+      "context_hint": "nlp_preprocessing"
+    },
+    {
+      "tag": "nlp_tfidf",
+      "category": "nlp_faq",
+      "patterns": [
+        "what is tf-idf",
+        "explain tfidf in simple terms",
+        "term frequency inverse document frequency",
+        "how does tfidf work",
+        "why use tfidf",
+        "tfidf vectorizer",
+        "tfidf meaning",
+        "explain tf idf"
+      ],
+      "responses": [
+        "TF-IDF stands for Term Frequency–Inverse Document Frequency. It scores a word higher when it appears often in a specific pattern (TF) and lower when it appears across many patterns (IDF).",
+        "In simple terms, TF-IDF highlights distinctive words! In a chatbot, generic words like 'what' or 'is' get lower weight, while specific terms like 'tokenization' or 'pytest' stand out strongly.",
+        "Using `TfidfVectorizer(ngram_range=(1, 2))` captures both single words and two-word phrases (bigrams) like 'good morning' or 'machine learning', improving intent accuracy."
+      ],
+      "context_hint": "nlp_tfidf"
+    },
+    {
+      "tag": "nlp_cosine_similarity",
+      "category": "nlp_faq",
+      "patterns": [
+        "what is cosine similarity",
+        "how does cosine similarity work",
+        "explain similarity score",
+        "cosine similarity formula",
+        "compare two vectors nlp",
+        "why cosine similarity for chatbots",
+        "angle between vectors"
+      ],
+      "responses": [
+        "Cosine similarity measures the cosine of the angle between two numeric vectors, producing a score from `0.0` (completely unrelated) to `1.0` (identical direction).",
+        "Because it focuses on vector direction rather than length, cosine similarity works well for short user queries compared against longer or shorter training patterns.",
+        "In this chatbot, we compare the user's TF-IDF vector to every pattern vector, take the highest score, and trigger a fallback response if that score falls below the confidence threshold."
+      ],
+      "context_hint": "nlp_cosine_similarity"
+    },
+    {
+      "tag": "nlp_intent_classification",
+      "category": "nlp_faq",
+      "patterns": [
+        "what is intent classification",
+        "how does intent matching work",
+        "explain confidence threshold",
+        "what is a fallback intent",
+        "intent recognition chatbot",
+        "why use confidence score",
+        "low confidence query"
+      ],
+      "responses": [
+        "Intent classification maps a user's natural language message to a predefined goal (intent tag), such as `greeting`, `python_oop`, or `nlp_tfidf`.",
+        "A confidence threshold is the minimum similarity score required before the chatbot trusts a match. Lower thresholds catch more paraphrases but risk wrong answers; higher thresholds trigger fallback more often.",
+        "A fallback intent handles messages that fall below the confidence threshold or contain no known vocabulary, preventing the chatbot from giving misleading replies."
+      ],
+      "context_hint": "nlp_intent_classification"
+    },
+    {
+      "tag": "prog_variables_loops",
+      "category": "programming_concepts",
+      "patterns": [
+        "what is a variable",
+        "what is a loop",
+        "for loop vs while loop",
+        "explain conditionals",
+        "if else statements",
+        "programming basics",
+        "control flow explained"
+      ],
+      "responses": [
+        "Variables give names to stored values in memory. Conditionals (`if`/`elif`/`else`) choose which code path runs based on a condition, and loops repeat actions until done.",
+        "Use a `for` loop when iterating over a known sequence or count, and a `while` loop when repeating until a condition changes.",
+        "Clear variable names (like `confidence_threshold` instead of `ct`) make control flow readable and reduce bugs without extra comments."
+      ],
+      "context_hint": "prog_variables_loops"
+    },
+    {
+      "tag": "prog_algorithms_ds",
+      "category": "programming_concepts",
+      "patterns": [
+        "what is an algorithm",
+        "what are data structures",
+        "explain big o notation",
+        "time complexity basics",
+        "array vs dictionary",
+        "why learn data structures",
+        "stack vs queue"
+      ],
+      "responses": [
+        "An algorithm is a step-by-step procedure for solving a problem, and a data structure organizes data so those steps can access and update it efficiently.",
+        "Big O notation describes how runtime or memory grows as input size increases—for instance, dictionary lookups average `O(1)`, while scanning a list linearly is `O(n)`.",
+        "A stack follows Last-In, First-Out (LIFO), while a queue follows First-In, First-Out (FIFO). Picking the right structure keeps code both faster and simpler."
+      ],
+      "context_hint": "prog_algorithms_ds"
+    },
+    {
+      "tag": "prog_git_basics",
+      "category": "programming_concepts",
+      "patterns": [
+        "what is git",
+        "git vs github",
+        "what is gitignore",
+        "how to commit code",
+        "explain version control",
+        "why use git branches",
+        "git push explained"
+      ],
+      "responses": [
+        "Git is a distributed version control system that records snapshots (commits) of your project over time so you can review history, collaborate safely, and undo mistakes.",
+        "Git is the local tool on your machine; GitHub is a cloud platform for hosting Git repositories, sharing code, reviewing pull requests, and connecting deployments like Streamlit Cloud.",
+        "Always include a `.gitignore` file so virtual environments, caches (`__pycache__`, `.pytest_cache`), temp files, and secrets are never committed to your repository."
+      ],
+      "context_hint": "prog_git_basics"
+    },
+    {
+      "tag": "prog_testing_basics",
+      "category": "programming_concepts",
+      "patterns": [
+        "why write unit tests",
+        "what is pytest",
+        "unit test vs integration test",
+        "how to test python code",
+        "explain test fixtures",
+        "automated testing basics",
+        "edge case testing"
+      ],
+      "responses": [
+        "Unit tests verify individual classes and functions in isolation (like `TextPreprocessor` or `ContextManager`), while integration tests check that components work together end-to-end (like `ChatbotEngine`).",
+        "Pytest makes testing concise with simple `assert` statements and reusable fixtures (for example, creating temporary valid and invalid JSON files with `tmp_path`).",
+        "Testing edge cases—empty input, unknown queries, threshold boundaries, and missing files—catches real bugs before users ever hit them."
+      ],
+      "context_hint": "prog_testing_basics"
+    },
+    {
+      "tag": "prog_clean_code",
+      "category": "programming_concepts",
+      "patterns": [
+        "what is pep 8",
+        "what is clean code",
+        "what is ruff",
+        "code linting and formatting",
+        "explain separation of concerns",
+        "modular architecture",
+        "software engineering best practices"
+      ],
+      "responses": [
+        "PEP 8 is Python's official style guide covering naming, indentation, imports, and spacing. Tools like Ruff automatically lint for mistakes and format code consistently.",
+        "Separation of concerns means each module has one clear job—keeping Streamlit UI code in `app.py`, NLP logic in `chatbot/`, data in `data/`, and settings in `config/`.",
+        "Clean code favors readable names, small functions, type hints, docstrings, zero duplicated logic, and portable paths built with `pathlib`."
+      ],
+      "context_hint": "prog_clean_code"
+    },
+    {
+      "tag": "ai_overview",
+      "category": "ai_fundamentals",
+      "patterns": [
+        "what is artificial intelligence",
+        "what is ai",
+        "explain ai simply",
+        "types of ai",
+        "how does ai work",
+        "ai fundamentals",
+        "examples of artificial intelligence"
+      ],
+      "responses": [
+        "Artificial Intelligence (AI) is the field of building computer systems that perform tasks normally requiring human intelligence—such as understanding language, recognizing patterns, or making decisions.",
+        "AI spans rule-based systems, classical machine learning (like TF-IDF and classifiers), and modern deep learning models. Most real-world apps combine several approaches.",
+        "Today's systems are narrow AI: they excel at specific tasks (like intent matching, recommendations, or image detection) rather than possessing general human reasoning."
+      ],
+      "context_hint": "ai_overview"
+    },
+    {
+      "tag": "ai_ml_vs_ai",
+      "category": "ai_fundamentals",
+      "patterns": [
+        "ai vs machine learning",
+        "difference between ai and ml",
+        "what is machine learning",
+        "ml vs deep learning",
+        "ai vs ml vs dl",
+        "relationship between ai and machine learning",
+        "how is ml different from ai"
+      ],
+      "responses": [
+        "AI is the broad umbrella of smart computer behavior. Machine Learning (ML) is a subset of AI where systems learn patterns from data instead of hardcoding every rule.",
+        "Deep Learning is a further subset of ML that uses multi-layer neural networks, which power modern speech recognition, computer vision, and large language models.",
+        "A helpful mental model: AI ⊃ Machine Learning ⊃ Deep Learning. This chatbot uses lightweight NLP + similarity matching rather than deep neural networks."
+      ],
+      "context_hint": "ai_ml_vs_ai"
+    },
+    {
+      "tag": "ai_supervised_unsupervised",
+      "category": "ai_fundamentals",
+      "patterns": [
+        "supervised vs unsupervised learning",
+        "what is supervised learning",
+        "what is unsupervised learning",
+        "labeled vs unlabeled data",
+        "classification vs regression",
+        "types of machine learning",
+        "explain reinforcement learning"
+      ],
+      "responses": [
+        "Supervised learning trains on labeled examples (input paired with the known right answer), such as classifying emails as spam/not spam or predicting house prices.",
+        "Unsupervised learning discovers hidden structure in unlabeled data—such as grouping similar customers (clustering) or reducing dimensions for visualization.",
+        "Reinforcement learning teaches an agent through trial and error using rewards and penalties, commonly used in games, robotics, and control systems."
+      ],
+      "context_hint": "ai_supervised_unsupervised"
+    },
+    {
+      "tag": "ai_llm_basics",
+      "category": "ai_fundamentals",
+      "patterns": [
+        "what is an llm",
+        "large language model explained",
+        "how do llms work",
+        "what is generative ai",
+        "difference between this chatbot and chatgpt",
+        "explain transformers simply",
+        "why not use an llm here"
+      ],
+      "responses": [
+        "A Large Language Model (LLM) is a deep neural network trained on massive text datasets to predict the next token, enabling fluent conversation, summarization, and code generation.",
+        "Unlike an LLM, this v1.0 chatbot uses local TF-IDF and cosine similarity over a curated JSON dataset—so it is fast, transparent, free, deterministic, and needs no API keys.",
+        "Because `ChatbotEngine` separates classification from response generation, an optional LLM fallback adapter can be plugged in later without rewriting the entire app."
+      ],
+      "context_hint": "ai_llm_basics"
+    },
+    {
+      "tag": "ai_ethics_limitations",
+      "category": "ai_fundamentals",
+      "patterns": [
+        "what are ai limitations",
+        "what is ai bias",
+        "explain ai ethics",
+        "what are hallucinations in ai",
+        "can ai make mistakes",
+        "responsible ai principles",
+        "ai privacy concerns"
+      ],
+      "responses": [
+        "AI systems can make mistakes, reflect biases present in training data, and—in generative models—produce confident-sounding but inaccurate outputs called hallucinations.",
+        "Responsible AI focuses on transparency, fairness, privacy, safety, and clear fallback behavior when a system isn't confident—just like our confidence threshold does here.",
+        "Never place private credentials or sensitive personal data into untrusted external AI tools, and always verify important technical or factual answers."
+      ],
+      "context_hint": "ai_ethics_limitations"
+    },
+    {
+      "tag": "fallback",
+      "category": "fallback",
+      "patterns": [],
+      "responses": [
+        "I'm not completely sure how to answer that yet. Try asking about Python, NLP, programming concepts, or AI fundamentals—or type 'help' for examples!",
+        "That fell outside my confidence threshold. Could you rephrase your question, or pick one of the suggested topics?",
+        "I don't have a reliable answer for that in my local educational dataset yet. Ask me about OOP, TF-IDF, cosine similarity, Git, pytest, or AI basics!"
+      ],
+      "context_hint": "fallback"
+    }
+  ]
+}
