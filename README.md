@@ -168,12 +168,10 @@ See [docs/TESTING.md](docs/TESTING.md) for the full test matrix and manual UI ch
 
 ## Screenshots
 
-Save screenshots of your running Streamlit app inside `assets/screenshots/` (for example `welcome.png`, `chat_conversation.png`, and `sidebar_status.png`), then link them here using relative paths:
+### Chat Conversation & Status Sidebar
+![EduChat Chat Conversation](assets/screenshots/chat_conversation.png)
 
-```markdown
-![Welcome Screen](assets/screenshots/welcome.png)
-![Chat Conversation](assets/screenshots/chat_conversation.png)
-```
+*Additional screenshots (such as the initial welcome screen) can be saved in `assets/screenshots/` and linked here using relative paths.*
 
 ---
 
