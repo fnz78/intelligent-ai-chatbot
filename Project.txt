@@ -1,0 +1,234 @@
+Project: Intelligent AI Chatbot
+Advanced
+
+Python · Streamlit · NLP · OOP · Pytest · Git · GitHub
+
+Build an interactive chatbot that understands user messages, identifies their intent, processes natural language, and generates relevant responses.
+Frontend
+
+Streamlit
+
+Language
+
+Python
+
+Architecture
+
+Object-oriented
+
+Testing
+
+Pytest
+
+Version control
+
+Git / GitHub
+
+Deployment
+
+Streamlit Community Cloud
+
+
+
+1. First, decide what type of chatbot we are building
+There are several approaches to chatbot development.
+Approach	How it works	Our decision
+Rule-based	Predefined conditions and responses	Not sufficient alone
+NLP-based	Processes text and identifies intent	Core
+AI/LLM-based	Uses an external language model	Future enhancement
+Hybrid	Combines NLP, intent matching and fallback responses	Recommended
+Our chatbot architecture
+We'll initially build a hybrid-style chatbot without requiring a paid API.
+
+It will have:
+1. Text preprocessing – clean and normalize user input.
+2. Tokenization – split sentences into meaningful words.
+3. Intent classification – identify what the user wants.
+4. Entity extraction – identify relevant information such as names or topics where applicable.
+5. Response generation – select an appropriate response.
+6. Context management – retain conversation history.
+7. Fallback mechanism – handle messages the chatbot cannot understand.
+For the first version, use Python NLP techniques and a local intent dataset. Later, we can add an LLM integration without rewriting the entire application.
+2. Technology stack
+Component	Technology	Purpose
+Programming	Python 3.11+	Application logic
+UI	Streamlit	Chat interface
+NLP	NLTK	Text preprocessing
+Classification	scikit-learn	TF-IDF and similarity-based intent matching
+Data	JSON	Intent and response dataset
+Testing	Pytest	Automated tests
+Code quality	Ruff	Linting and formatting
+Version control	Git	Track changes
+Repository	GitHub	Project hosting
+Deployment	Streamlit Community Cloud	Public application
+We will avoid introducing unnecessary frameworks. A clean, maintainable application is more valuable than a project with 15 libraries that do the same job.
+3. Professional development roadmap
+This is the order I recommend following. Complete each phase and verify its output before moving forward.
+1. Phase 1 – Requirement Analysis and Planning
+   - Define project objectives.
+   - Identify user requirements.
+   - Define functional and non-functional requirements.
+   - Decide chatbot capabilities.
+   - Define MVP and future enhancements.
+   Deliverable: SRS document
+2. Phase 2 – Project Architecture and Design
+   - Design application architecture.
+   - Define OOP classes and responsibilities.
+   - Design conversation flow.
+   - Create folder structure.
+   - Define data flow and error handling.
+   Deliverable: Architecture and design documents
+3. Phase 3 – Environment and Project Setup
+   - Create project directory.
+   - Create Python virtual environment.
+   - Install dependencies.
+   - Configure VS Code / Antigravity.
+   - Initialize Git.
+   - Create .gitignore.
+   Deliverable: Working development environment
+4. Phase 4 – Core NLP Development
+   - Implement text preprocessing.
+   - Implement tokenization.
+   - Build intent dataset.
+   - Train intent classifier.
+   - Implement confidence scoring.
+   - Develop response generation.
+   Deliverable: Working chatbot engine
+5. Phase 5 – Streamlit UI Development
+   - Design chat interface.
+   - Display user and bot messages.
+   - Add conversation history.
+   - Add clear-chat functionality.
+   - Add example prompts.
+   - Handle empty and invalid inputs.
+   Deliverable: Interactive web application
+6. Phase 6 – Integration and Enhancement
+   - Connect NLP engine to Streamlit.
+   - Maintain session state.
+   - Add fallback responses.
+   - Add conversation context.
+   - Handle exceptions gracefully.
+   Deliverable: Integrated chatbot
+7. Phase 7 – Testing and Debugging
+   - Unit testing.
+   - Integration testing.
+   - UI testing.
+   - Edge-case testing.
+   - Validate NLP accuracy.
+   - Fix bugs and retest.
+   Deliverable: Tested application
+8. Phase 8 – Documentation
+   - README.md.
+   - Installation guide.
+   - Architecture documentation.
+   - Testing documentation.
+   - Requirements documentation.
+   - Screenshots.
+   Deliverable: Complete project documentation
+9. Phase 9 – Git and GitHub
+   - Review changed files.
+   - Commit changes phase by phase.
+   - Create GitHub repository.
+   - Push source code.
+   - Verify repository structure.
+   Deliverable: Public GitHub repository
+10. Phase 10 – Deployment and Maintenance
+    - Configure Streamlit deployment.
+    - Connect GitHub repository.
+    - Deploy application.
+    - Test deployed application.
+    - Monitor issues and maintain versions.
+    Deliverable: Live chatbot application
+4. Project folder structure
+We should establish the architecture before generating code. This is the structure I recommend:
+ai-chatbot/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── .python-version
+│
+├── config/
+│   ├── __init__.py
+│   └── settings.py
+│
+├── chatbot/
+│   ├── __init__.py
+│   ├── engine.py
+│   ├── preprocessor.py
+│   ├── classifier.py
+│   ├── response_generator.py
+│   └── context_manager.py
+│
+├── data/
+│   └── intents.json
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_preprocessor.py
+│   ├── test_classifier.py
+│   ├── test_response_generator.py
+│   └── test_engine.py
+│
+├── docs/
+│   ├── REQUIREMENTS.md
+│   ├── ARCHITECTURE.md
+│   ├── DEVELOPMENT.md
+│   └── TESTING.md
+│
+└── assets/
+    └── screenshots/
+
+
+What each module does
+File	Responsibility
+app.py	Streamlit application entry point
+engine.py	Coordinates the chatbot components
+preprocessor.py	Cleans and tokenizes text
+classifier.py	Predicts user intent
+response_generator.py	Generates appropriate responses
+context_manager.py	Maintains conversation context
+settings.py	Application configuration
+intents.json	Training examples and response patterns
+tests/	Automated testing
+OOP design
+We should use separate classes rather than writing everything inside app.py.5. Conversation flow
+Before coding, understand how information moves through the application.
+User enters a message
+
+Example: Hello, how are you?
+
+Text preprocessing
+
+Normalize, clean and tokenize
+
+Intent classification
+
+Identify greeting intent
+
+Response generation
+
+Select a suitable response
+
+Chatbot displays its response
+
+Hello! I'm doing great. How can I help you?
+
+
+For messages with low classification confidence, the chatbot should return a fallback response instead of pretending to understand.
+6. Professional UI design
+The application should look like a real chatbot product, not a default Streamlit demonstration.Recommended interface:
+- Sidebar: application name, new chat, conversation controls and chatbot information.
+- Main area: welcome message and chat history.
+- Message area: separate user and assistant messages.
+- Input area: fixed-feeling chat input at the bottom.
+- Suggested prompts: clickable sample questions.
+- Status area: chatbot readiness and NLP model status.
+Use a clean monochrome design with subtle blue accents. Keep it responsive and easy to use.
+7. How to work with Antigravity
+This is particularly important. Don't give Antigravity one instruction like "Build the entire chatbot application."
+
+That can produce a large amount of code without proper architecture, testing or understanding.
+
+Instead, use Antigravity as a development partner, phase by phase.
